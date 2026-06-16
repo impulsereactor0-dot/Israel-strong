@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЦАХАЛ — Служба по контракту</title>
+    <style>
+        body {
+            background-color: #f4f6f9;
+            color: #1e272e;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .back-link { color: #00529b; text-decoration: none; font-size: 16px; display: inline-block; margin-bottom: 20px; }
+        .contract-box {
+            background: white;
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-top: 10px solid #00529b;
+            transition: all 0.3s ease;
+        }
+        h2 { color: #00529b; margin-top: 0; }
+        .benefits {
+            text-align: left;
+            background: #eef2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .benefits ul { margin: 5px 0; padding-left: 20px; }
+        .badge {
+            background-color: #2ed573;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .btn-sign {
+            background-color: #ff3f34;
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(255, 63, 52, 0.3);
+        }
+        /* Стили для суровой реальности */
+        .reality-active {
+            background: #1e272e !important;
+            color: #ff3f34 !important;
+            border-top-color: #ff3f34 !important;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Вернуться на главную к выбору стула</a>
+    
+    <div class="contract-box" id="contractCard">
+        <div id="marketingSection">
+            <span class="badge">ВАКАНСИЯ В ТЫЛУ</span>
+            <h2>Контрактная служба в ЦАХАЛ</h2>
+            <p>Набор специалистов обеспечения на спокойные объекты. Стабильность, полное довольствие, карьерный рост.</p>
+            
+            <div class="benefits">
+                <strong>Доступные вакансии:</strong>
+                <ul>
+                    <li>Водитель штабного автомобиля (охраняемый периметр)</li>
+                    <li>Повар 3-го разряда (кондиционированная кухня)</li>
+                    <li>Оператор склада (учет ведомостей)</li>
+                </ul>
+                <p style="margin-top: 10px; color: #2ed573; font-weight: bold;">⚠️ Строго НЕ ШТУРМ. Работа исключительно в тылу.</p>
+            </div>
+
+            <button class="btn-sign" onclick="signContract()">ПОДПИСАТЬ КОНТРАКТ</button>
+        </div>
+
+        <div id="realitySection" style="display: none;">
+            <h2 style="color: #ff3f34;">КОНТРАКТ ПОДПИСАН!</h2>
+            <p>Спасибо за ваш выбор. Система автоматически распределила вас согласно нуждам армии.</p>
+            
+            <div class="benefits" style="background: #2f3542; color: #fff;">
+                <strong>Ваши актуальные данные:</strong>
+                <p>🪖 <strong>Должность:</strong> Механик-водитель передового штурмового танка</p>
+                <p>📍 <strong>Направление:</strong> Первая линия, самый глубокий туннель под сектором Газа</p>
+                <p>⏰ <strong>Выход на позиции:</strong> Через 15 минут</p>
+            </div>
+            
+            <p style="font-size: 14px; color: #a4b0be;">*Бронежилет 2-го класса (слегка б/у, со следами осколков) будет выдан на месте. Удачи, не штурмовик!</p>
+        </div>
+    </div>
+
+    <script>
+        function signContract() {
+            // Переключаем блоки
+            document.getElementById('marketingSection').style.display = 'none';
+            document.getElementById('realitySection').style.display = 'block';
+            
+            // Меняем тему карточки на мрачную
+            document.getElementById('contractCard').classList.add('reality-active');
+            
+            // Опционально: звук взрыва (если захочешь добавить в папку файл explosion.mp3)
+            const audio = new Audio('explosion.mp3');
+            audio.play().catch(e => console.log("Для эпичности закинь explosion.mp3 в папку"));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рукопожатие века</title>
+    <style>
+        body {
+            background-color: #1e272e;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .back-link { color: #00d2d3; text-decoration: none; font-size: 18px; }
+        .counter { font-size: 48px; margin: 20px; color: #ff3f34; font-weight: bold; }
+        .handshake-btn {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid #ff3f34;
+            background-color: #485460;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 63, 52, 0.5);
+            transition: 0.1s;
+        }
+        .handshake-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <p><a href="index.html" class="back-link">← На главную к выбору стула</a></p>
+    <h1>Симулятор рукопожатия</h1>
+    
+    <div class="counter">Рук пожато: <span id="count">0</span></div>
+    
+    <button class="handshake-btn" id="clickBtn">🤝 ПОЖАТЬ</button>
+
+    <audio id="bgMusic" src="accordion.mp3" loop></audio>
+
+    <script>
+        const countEl = document.getElementById('count');
+        const btn = document.getElementById('clickBtn');
+        const audio = document.getElementById('bgMusic');
+        
+        let count = localStorage.getItem('radovan_clicks') || 0;
+        countEl.innerText = count;
+
+        btn.addEventListener('click', () => {
+            count++;
+            countEl.innerText = count;
+            localStorage.setItem('radovan_clicks', count);
+            
+            // Музыка начинает играть при первом клике
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Нужен файл accordion.mp3 в папке"));
+            }
+        });
+    </script>
+</body>
+</html>
